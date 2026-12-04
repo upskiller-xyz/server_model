@@ -13,7 +13,7 @@
 # libraries they need. Modal does not use this file; it has its own image
 # definition in modal_app/image.py.
 
-FROM registry.access.redhat.com/hi/python:3.14-builder@sha256:81770535a4e7798add36b44a51f2d96693a3a993b666a17c15b9fe795defb6f0 AS build
+FROM registry.access.redhat.com/hi/python:3.14-builder@sha256:19666c3d3abbed2f5e813bb50fb6f066e916624f9aaa3abebcb76be815b3385c AS build
 
 # The builder image runs as 65532 too; installing into /opt needs root.
 USER 0
@@ -25,7 +25,7 @@ RUN /opt/venv/bin/pip install --no-cache-dir -r /tmp/requirements.txt \
     && /opt/venv/bin/pip uninstall --yes pip \
     && mkdir -p /out/checkpoints
 
-FROM registry.access.redhat.com/hi/python:3.14@sha256:1712615cc71c2801da3ec9f86381d7e6bebd822ff0fec7ea3a865d36b81039ed
+FROM registry.access.redhat.com/hi/python:3.14@sha256:24297de792f26eef1bc96446471b1f74dbb76f2a3b42fc839f36eafd389318e4
 
 WORKDIR /app
 # HOME is /tmp in the base image already; stated so the boto3/onnxruntime
